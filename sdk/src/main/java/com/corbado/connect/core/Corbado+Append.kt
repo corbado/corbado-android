@@ -208,7 +208,12 @@ suspend fun Corbado.completeAppend(
             val typedAuthenticatorResponse =
                 authController.typeCreatePublicKeyCredentialResponse(authenticatorResponse)
 
-            val finishRsp = client.appendFinish(typedAuthenticatorResponse, completionType, customData)
+            val finishRsp = client.appendFinish(
+                typedAuthenticatorResponse,
+                completionType,
+                customData,
+                rawResponseJson = authenticatorResponse.registrationResponseJson
+            )
 
             finishRsp.passkeyOperation.let {
                 val lastLogin = LastLogin.from(it)

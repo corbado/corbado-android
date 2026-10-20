@@ -130,7 +130,8 @@ internal class CorbadoClient(
 
     fun loginFinish(
         authenticatorResponse: RPPlatformPublicKeyCredentialAssertion,
-        isConditionalUI: Boolean
+        isConditionalUI: Boolean,
+        rawResponseJson: String? = null
     ): ConnectLoginFinishRsp {
         val assertionResponse = AuthenticateResponse(
             id = authenticatorResponse.id,
@@ -150,7 +151,9 @@ internal class CorbadoClient(
 
         val req = ConnectLoginFinishReq(
             isConditionalUI = isConditionalUI,
-            assertionResponse = serializedAssertionResponse
+            assertionResponse = CredentialPayload.withClientOutputs(
+                serializedAssertionResponse, rawResponseJson
+            )
         )
 
         return corbadoConnectApi.connectLoginFinish(req)
@@ -196,7 +199,8 @@ internal class CorbadoClient(
     fun appendFinish(
         authenticatorResponse: RPPlatformPublicKeyCredentialRegistration,
         completionType: AppendCompletionType,
-        customData: Map<String, String>? = null
+        customData: Map<String, String>? = null,
+        rawResponseJson: String? = null
     ): ConnectAppendFinishRsp {
         val attestationResponse = RPPlatformPublicKeyCredentialRegistration(
             id = authenticatorResponse.id,
@@ -222,7 +226,9 @@ internal class CorbadoClient(
             AppendCompletionType.ManualRetry -> ApiAppendCompletionType.manualMinusRetry
         }
         val req = ConnectAppendFinishReq(
-            attestationResponse = serializedAttestationResponse,
+            attestationResponse = CredentialPayload.withClientOutputs(
+                serializedAttestationResponse, rawResponseJson
+            ),
             completionType = apiAppendCompletionType,
             customData = customData
         )

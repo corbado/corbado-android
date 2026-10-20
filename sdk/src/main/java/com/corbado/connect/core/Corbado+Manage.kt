@@ -147,7 +147,11 @@ suspend fun Corbado.completePasskeyListAppend(
             val typedAuthenticatorResponse =
                 authController.typeCreatePublicKeyCredentialResponse(authenticatorResponse)
             val finishRsp = try {
-                client.appendFinish(typedAuthenticatorResponse, AppendCompletionType.Manual)
+                client.appendFinish(
+                    typedAuthenticatorResponse,
+                    AppendCompletionType.Manual,
+                    rawResponseJson = authenticatorResponse.registrationResponseJson
+                )
             } catch (e: Exception) {
                 client.recordManageEvent(
                     ManageErrorUnexpected(e),
