@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [1.5.0] - 2026-10-20
 - Send `authenticatorAttachment` and `clientExtensionResults` from the Credential Manager response with the passkey credential on login-finish and append-finish, matching the web SDK's `PublicKeyCredential.toJSON()`.
 
 ## [1.4.1] - 2026-09-11
