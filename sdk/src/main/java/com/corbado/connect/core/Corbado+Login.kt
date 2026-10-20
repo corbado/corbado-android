@@ -194,6 +194,7 @@ suspend fun Corbado.loginWithTextField(
             )
         }
 
+        var rawAuthenticationResponseJson: String? = null
         val authenticatorResponse = try {
             val authenticatorRequest = GetPublicKeyCredentialOption(requestJson = assertionOptions)
 
@@ -202,7 +203,10 @@ suspend fun Corbado.loginWithTextField(
             )
 
             when (val credential = response.credential) {
-                is PublicKeyCredential -> authController.typeGetCredentialResponse(credential)
+                is PublicKeyCredential -> {
+                    rawAuthenticationResponseJson = credential.authenticationResponseJson
+                    authController.typeGetCredentialResponse(credential)
+                }
                 else -> throw IllegalArgumentException(
                     "Credential must be of type PasskeyAssertionCredential. " + "Actual type: ${credential.javaClass.simpleName}"
                 )
@@ -250,7 +254,9 @@ suspend fun Corbado.loginWithTextField(
 
         try {
             val finishRsp = client.loginFinish(
-                authenticatorResponse = authenticatorResponse, isConditionalUI = false
+                authenticatorResponse = authenticatorResponse,
+                isConditionalUI = false,
+                rawResponseJson = rawAuthenticationResponseJson
             )
 
             finishRsp.fallbackOperationError?.let {
@@ -306,12 +312,16 @@ suspend fun Corbado.loginWithoutIdentifier(
         )
     }
 
+    var rawAuthenticationResponseJson: String? = null
     val authenticatorResponse = try {
         val response = authController.authorize(activityContext, listOf(authenticatorRequest), true)
 
         onStart()
         when (val credential = response.credential) {
-            is PublicKeyCredential -> authController.typeGetCredentialResponse(credential)
+            is PublicKeyCredential -> {
+                rawAuthenticationResponseJson = credential.authenticationResponseJson
+                authController.typeGetCredentialResponse(credential)
+            }
             else -> throw IllegalArgumentException(
                 "Credential must be of type PasskeyAssertionCredential. " + "Actual type: ${credential.javaClass.simpleName}"
             )
@@ -355,7 +365,9 @@ suspend fun Corbado.loginWithoutIdentifier(
 
     try {
         val finishRsp = client.loginFinish(
-            authenticatorResponse = authenticatorResponse, isConditionalUI = true
+            authenticatorResponse = authenticatorResponse,
+            isConditionalUI = true,
+            rawResponseJson = rawAuthenticationResponseJson
         )
 
         finishRsp.fallbackOperationError?.let {
