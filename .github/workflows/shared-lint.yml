@@ -1,4 +1,4 @@
-name: Customer names
+name: Shared lint
 
 on:
   pull_request:
@@ -9,16 +9,16 @@ permissions:
   contents: read
 
 jobs:
-  # Corbado's customer-name lint (corbado/customer-names; local: scripts/lint-customers.sh). A public repo can't use
+  # Corbado's customer-name lint (corbado/shared-lint; local: scripts/lint-shared.sh). A public repo can't use
   # the private action by reference, so it checks the lint out with a read token and runs it from there.
-  customer-names:
+  shared-lint:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          repository: corbado/customer-names
-          token: ${{ secrets.CUSTOMER_NAMES_READ_TOKEN }}
-          path: .customer-names
-      - uses: ./.customer-names
+          repository: corbado/shared-lint
+          token: ${{ secrets.SHARED_LINT_READ_TOKEN }}
+          path: .shared-lint
+      - uses: ./.shared-lint
