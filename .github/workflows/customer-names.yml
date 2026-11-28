@@ -1,0 +1,24 @@
+name: Customer names
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # Corbado's customer-name lint (corbado/customer-names; local: scripts/lint-customers.sh). A public repo can't use
+  # the private action by reference, so it checks the lint out with a read token and runs it from there.
+  customer-names:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: corbado/customer-names
+          token: ${{ secrets.CUSTOMER_NAMES_READ_TOKEN }}
+          path: .customer-names
+      - uses: ./.customer-names
