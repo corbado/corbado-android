@@ -1,0 +1,36 @@
+name: Shared lint
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # Corbado's shared lint (corbado/shared-lint; local: scripts/lint-shared.sh). A public repo can't use
+  # the private action by reference, so it checks the lint out with a read token and runs it from there.
+  shared-lint:
+    # Fork PRs get no token; the lint can't run there (CI on the merged branch still does).
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      # The lint pinned (same PIN as scripts/lint-shared.sh), the rules (data) from main.
+      - uses: actions/checkout@v4
+        with:
+          repository: corbado/shared-lint
+          ref: d3447f1a2f6c234d1ecf8f8c25085b86970357b6
+          token: ${{ secrets.SHARED_LINT_READ_TOKEN }}
+          path: .shared-lint
+      - uses: actions/checkout@v4
+        with:
+          repository: corbado/shared-lint
+          token: ${{ secrets.SHARED_LINT_READ_TOKEN }}
+          path: .shared-lint-rules
+          sparse-checkout: rules
+      - uses: ./.shared-lint
+        env:
+          SHARED_LINT_RULES: .shared-lint-rules/rules

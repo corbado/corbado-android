@@ -1,0 +1,7 @@
+# Reviewed exceptions to the shared lint (corbado/shared-lint), one entry per line:
+#
+#   <glob> <rule|*> [<pattern>]  # <reason>
+#
+# Only ** (any directories), * and ? (within one path segment) are special in <glob>. Without <pattern> the whole
+# file is skipped; <pattern> (a case-insensitive regex, no whitespace or #, write \s) excepts only matches inside it.
+# The reason is required. Format and policy: README of corbado/shared-lint. None today.
