@@ -16,9 +16,19 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      # The lint pinned (same PIN as scripts/lint-shared.sh), the rules (data) from main.
+      - uses: actions/checkout@v4
+        with:
+          repository: corbado/shared-lint
+          ref: 6ecfe324a0593917ec3b841162e5b73975d8fa75
+          token: ${{ secrets.SHARED_LINT_READ_TOKEN }}
+          path: .shared-lint
       - uses: actions/checkout@v4
         with:
           repository: corbado/shared-lint
           token: ${{ secrets.SHARED_LINT_READ_TOKEN }}
-          path: .shared-lint
+          path: .shared-lint-rules
+          sparse-checkout: rules
       - uses: ./.shared-lint
+        env:
+          SHARED_LINT_RULES: .shared-lint-rules/rules
