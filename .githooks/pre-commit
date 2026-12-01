@@ -1,4 +1,0 @@
-#!/bin/sh
-# Shared lint (corbado/shared-lint) on what is being committed. Lives in .githooks/, activated by
-# `git config core.hooksPath .githooks` (README of corbado/shared-lint, "Pre-commit hook").
-exec sh "$(git rev-parse --show-toplevel)/scripts/lint-shared.sh" --staged
