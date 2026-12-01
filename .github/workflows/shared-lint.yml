@@ -22,13 +22,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: corbado/shared-lint
-          ref: d3447f1a2f6c234d1ecf8f8c25085b86970357b6
+          ref: 15b590b93165bd6453eb5819ca40ca8031a85f32
           token: ${{ secrets.SHARED_LINT_READ_TOKEN }}
+          persist-credentials: false
           path: .shared-lint
       - uses: actions/checkout@v4
         with:
           repository: corbado/shared-lint
           token: ${{ secrets.SHARED_LINT_READ_TOKEN }}
+          persist-credentials: false
           path: .shared-lint-rules
           sparse-checkout: rules
       - uses: ./.shared-lint
